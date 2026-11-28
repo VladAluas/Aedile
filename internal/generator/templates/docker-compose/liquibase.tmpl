@@ -6,7 +6,9 @@
       - {{ .Liquibase.Dependency }}
     volumes:
       - {{ .Liquibase.Changelog }}
+{{- if ne .Secrets.Provider "openbao" }}
       - {{ .Liquibase.Properties }}
+{{- end }}
       - {{ .Liquibase.Lib }}
     working_dir: {{ .Liquibase.WorkingDir }}
 {{end}}

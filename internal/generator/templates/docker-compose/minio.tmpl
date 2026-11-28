@@ -1,9 +1,17 @@
-{{ define "minio" }}
+{{ define "storage" }}
   # Object Storage (S3-compatible via MinIO)
   storage:
     image: {{ .Storage.Image }}
     container_name: {{ .Storage.Container }}
     command: '{{ .Storage.Command }}'
+{{- if eq .Secrets.Provider "openbao" }}
+    environment:
+      MINIO_ROOT_USER_FILE: /run/secrets/minio_username
+      MINIO_ROOT_PASSWORD_FILE: /run/secrets/minio_password
+    secrets:
+      - minio_username
+      - minio_password
+{{- end }}
     ports:
       - "{{ .Storage.APIPort }}:9000"
       - "{{ .Storage.WebPort }}:9001"

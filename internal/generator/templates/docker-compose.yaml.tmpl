@@ -1,12 +1,12 @@
-{{- define "docker-compose" }}
+{{ define "docker-compose" }}
 services:
 {{- if eq .Metadata.Engine "postgres" }}
-{{ template "postgres" . }}
+{{ template "metadata_postgres" . }}
 {{- end }}
 {{- if .Storage.Image }}
 {{ template "storage" . }}
 {{- end }}
-{{- if .OpenBao.Enabled }}
+{{- if eq .Secrets.Provider "openbao" }}
 {{ template "openbao" . }}
 {{- end }}
 {{ template "liquibase" . }}
@@ -18,4 +18,6 @@ volumes:
 {{- if .OpenBao.Enabled }}
   openbao_data:
 {{- end }}
+
+{{ template "secrets" . }}
 {{- end }}

@@ -21,7 +21,7 @@ func GenerateCompose(cfg *config.Config) error {
 		"templates/docker-compose/*.tmpl",
 	)
 	if err != nil {
-		return err
+		return fmt.Errorf("parse compose templates: %w", err)
 	}
 
 	file, err := os.Create("infrastructure/docker-compose.yaml")
@@ -30,11 +30,11 @@ func GenerateCompose(cfg *config.Config) error {
 	}
 	defer file.Close()
 
-	if err := tmpl.Execute(file, cfg); err != nil {
+	if err := tmpl.ExecuteTemplate(file, "docker-compose", cfg); err != nil {
 		return fmt.Errorf("generate compose: %w", err)
 	}
 
-	if cfg.OpenBao.Enabled {
+	if cfg.Secrets.Provider == "openbao" {
 		if err := copyOpenBaoConfig(); err != nil {
 			return err
 		}
