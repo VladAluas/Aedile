@@ -91,6 +91,27 @@ func (p *Platform) ListServices(ctx context.Context) error {
 	return nil
 }
 
+func (p *Platform) InitServices(ctx context.Context) error {
+	fmt.Println("[2/3] Starting infrastructure services...")
+
+	services := []string{
+		"metadata_db",
+		"storage",
+	}
+
+	args := append([]string{"up", "-d", "--wait"}, services...)
+
+	if err := p.docker.Compose(ctx, args...); err != nil {
+		return err
+	}
+
+	fmt.Println("Infrastructure services started.")
+	return nil
+}
+
+
+
+
 // Need to implement at a later date
 //
 // func (p *Platform) ValidateServices(ctx context.Context) error {

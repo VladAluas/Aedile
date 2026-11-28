@@ -8,7 +8,7 @@ import (
 
 func (p *Platform) Seed(ctx context.Context) error {
 
-	conn, err := p.DB()
+	conn, err := p.DB(ctx)
 	if err != nil {
 		return err
 	}
