@@ -2,16 +2,16 @@
 package config
 
 type Config struct {
-	Project   ProjectConfig                `yaml:"project"`
-	Compose   ComposeConfig                `yaml:"compose"`
-	Docker    DockerConfig                 `yaml:"docker"`
-	Metadata  MetadataConfig               `yaml:"metadata"`
-	Database  DatabaseConfig               `yaml:"database"`
-	Storage   StorageConfig                `yaml:"storage"`
-	Liquibase LiquibaseConfig              `yaml:"liquibase"`
-	Etl       EtlConfig                    `yaml:"etl"`
-	OpenBao   OpenBaoConfig                `yaml:"openbao"`
-	Secrets   map[string]map[string]string `yaml:"secrets"`
+	Project   ProjectConfig   `yaml:"project"`
+	Compose   ComposeConfig   `yaml:"compose"`
+	Docker    DockerConfig    `yaml:"docker"`
+	Metadata  MetadataConfig  `yaml:"metadata"`
+	Database  DatabaseConfig  `yaml:"database"`
+	Storage   StorageConfig   `yaml:"storage"`
+	Liquibase LiquibaseConfig `yaml:"liquibase"`
+	Etl       EtlConfig       `yaml:"etl"`
+	OpenBao   OpenBaoConfig   `yaml:"openbao"`
+	Secrets   SecretsConfig   `yaml:"secrets"`
 }
 
 type ProjectConfig struct {
@@ -90,4 +90,10 @@ type OpenBaoConfig struct {
 	AppRole   string   `yaml:"approle"`
 	Policy    string   `yaml:"policy"`
 	ReadPaths []string `yaml:"read_paths"`
+}
+
+type SecretsConfig struct {
+	Provider string                       `yaml:"provider"`
+	VaultURL string                       `yaml:"vault_url"`
+	Values   map[string]map[string]string `yaml:"values"`
 }
