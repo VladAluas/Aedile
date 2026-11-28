@@ -1,3 +1,4 @@
+// Package openbao handles openbao key vault operations
 package openbao
 
 import (
@@ -7,7 +8,7 @@ import (
 	bao "github.com/openbao/openbao/api/v2"
 )
 
-// Client Initialize
+// Initialize Client
 func (c *Client) Initialize(
 	ctx context.Context,
 	shares int,
