@@ -10,6 +10,11 @@
     secrets:
       - postgres_username
       - postgres_password
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$(cat /run/secrets/postgres_username)\" -d \"$$POSTGRES_DB\""]
+      interval: 2s
+      timeout: 5s
+      retries: 30
 {{- end }}
     ports:
       - "{{ .Metadata.Port }}:5432"
