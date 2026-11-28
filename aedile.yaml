@@ -17,9 +17,10 @@ metadata:
 
 storage:
   image: quay.io/minio/aistor/minio
+  container: demo_minio
   api_port: 9000
   web_port: 9001
-  command: "server /data --console-address "
+  command: "server /data --console-address :9001"
   storage: storage_data
 
 liquibase:
@@ -36,18 +37,18 @@ etl:
 
 openbao:
   enabled: true
-  image: quay.io/openbao/openbao:2.5
+  image: quay.io/openbao/openbao:2.7.0
   container: demo_openbao
-  host: localhost
+  host: 127.0.0.1
   port: 8200
   data: openbao_data
   mount: secret
+  approle: sisyphus
+  policy: sisyphus-read
+  read_paths:
+    - metadata
+    - storage
+    - etl
 
 secrets:
-  metadata:
-    username: myuser
-    password: metaPa5s!
-
-  storage:
-    username: admin
-    password: demoP@ss!
+  provider: openbao
