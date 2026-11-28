@@ -27,7 +27,7 @@ type ConfigureOptions struct {
 
 var (
 	safeName       = regexp.MustCompile(`^[a-zA-Z0-9_-]+$`)
-	safesecretPath = regexp.MustCompile(`%[a-zA-Z0-9_/-]+$`)
+	safesecretPath = regexp.MustCompile(`^[a-zA-Z0-9_/-]+$`)
 )
 
 func Address(cfg config.OpenBaoConfig) string {
@@ -73,7 +73,7 @@ func New(cfg config.OpenBaoConfig, token string) (*Client, error) {
 
 	return &Client{
 		client: apiClient,
-		mount:  cfg.Mount,
+		mount:  mount,
 	}, nil
 }
 
