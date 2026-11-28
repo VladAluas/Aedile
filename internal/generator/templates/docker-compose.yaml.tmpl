@@ -1,16 +1,23 @@
+{{ define "docker-compose" }}
 services:
-{{ template "metadata" . }}
-{{ template "minio" . }}
+{{- if eq .Metadata.Engine "postgres" }}
+{{ template "metadata_postgres" . }}
+{{- end }}
+{{- if .Storage.Image }}
+{{ template "storage" . }}
+{{- end }}
+{{- if eq .Secrets.Provider "openbao" }}
+{{ template "openbao" . }}
+{{- end }}
 {{ template "liquibase" . }}
 {{ template "etl" . }}
-
-{{- if eq .Database.Engine "postgres" -}}
-{{- template "postgres" . }}
-{{- end }}
-{{- if eq .Database.Engine "sqlite" -}}
-{{ template "sqlite" . }}
-{{- end }}
 
 volumes:
   db_data:
   storage_data:
+{{- if .OpenBao.Enabled }}
+  openbao_data:
+{{- end }}
+
+{{ template "secrets" . }}
+{{- end }}

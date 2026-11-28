@@ -1,13 +1,23 @@
-{{ define "metadata" }}
+{{ define "metadata_postgres" }}
   # Metadata Database for batch and source config
   metadata_db:
     image: {{ .Metadata.Image }}
     environment:
       POSTGRES_DB: {{ .Metadata.Name }}
-      POSTGRES_USER: {{ .Metadata.User }}
-      POSTGRES_PASSWORD: {{ .Metadata.Pass }}
+{{- if eq .Secrets.Provider "openbao" }}
+      POSTGRES_USER_FILE: /run/secrets/postgres_username
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets:
+      - postgres_username
+      - postgres_password
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$(cat /run/secrets/postgres_username)\" -d \"$$POSTGRES_DB\""]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+{{- end }}
     ports:
       - "{{ .Metadata.Port }}:5432"
     volumes:
-      - db_data:/var/lib/postresql/data
+      - db_data:/var/lib/postgresql/data
 {{end}}

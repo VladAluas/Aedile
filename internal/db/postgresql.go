@@ -4,6 +4,9 @@ package db
 import (
 	"database/sql"
 	"fmt"
+	"net"
+	"net/url"
+	"strconv"
 
 	_ "github.com/lib/pq"
 
@@ -11,14 +14,17 @@ import (
 )
 
 func Connect(cfg *config.Config) (*sql.DB, error) {
-	dsn := fmt.Sprintf(
-		"host=%s port=%d user=%s password=%s dbname=%s sslmode=disable",
-		cfg.Metadata.Host,
-		cfg.Metadata.Port,
-		cfg.Metadata.User,
-		cfg.Metadata.Pass,
-		cfg.Metadata.Name,
-	)
+	return ConnectRole(cfg.Metadata, Role{Username: cfg.Metadata.User, Password: cfg.Metadata.Pass})
+}
+
+func ConnectRole(cfg config.MetadataConfig, role Role) (*sql.DB, error) {
+	dsn := (&url.URL{
+		Scheme:   "postgres",
+		Host:     net.JoinHostPort(cfg.Host, strconv.Itoa(cfg.Port)),
+		Path:     "/" + cfg.Name,
+		User:     url.UserPassword(role.Username, role.Password),
+		RawQuery: "sslmode=disable",
+	}).String()
 
 	db, err := sql.Open("postgres", dsn)
 	if err != nil {
@@ -27,7 +33,7 @@ func Connect(cfg *config.Config) (*sql.DB, error) {
 
 	if err := db.Ping(); err != nil {
 		db.Close()
-		return nil, err
+		return nil, fmt.Errorf("connect to metadata database: %w", err)
 	}
 
 	db.SetMaxOpenConns(10)

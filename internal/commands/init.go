@@ -1,15 +1,15 @@
 package commands
 
 import (
-	"context"
-
 	"github.com/VladAluas/Aedile/internal/config"
 	"github.com/VladAluas/Aedile/internal/platform"
 	"github.com/spf13/cobra"
 )
 
 func NewInitCommand() *cobra.Command {
-	return &cobra.Command{
+	var skipCompose bool
+
+	cmd := &cobra.Command{
 		Use:   "init",
 		Short: "Initialize the platform",
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -22,7 +22,16 @@ func NewInitCommand() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			return p.Init(context.Background())
+			return p.Init(cmd.Context(), skipCompose)
 		},
 	}
+
+	cmd.Flags().BoolVar(
+		&skipCompose,
+		"skip-compose",
+		false,
+		"Use an existing Docker Compose file",
+	)
+
+	return cmd
 }

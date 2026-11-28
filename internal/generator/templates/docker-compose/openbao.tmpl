@@ -1,0 +1,26 @@
+{{- define "openbao" }}
+  openbao_permissions:
+    image: alpine:latest
+    user: "0:0"
+    command: ["chown", "-R", "100:1000", "/openbao/data"]
+    volumes:
+      - openbao_data:/openbao/data
+    restart: "no"
+
+  openbao:
+    image: {{ .OpenBao.Image }}
+    container_name: {{ .OpenBao.Container }}
+    command: server
+    ports:
+      - "127.0.0.1:8200:8200"
+    volumes:
+      - ./openbao/config.hcl:/openbao/config/config.hcl:ro
+      - openbao_data:/openbao/data
+    cap_add:
+      - IPC_LOCK
+    restart: unless-stopped
+
+    depends_on:
+      openbao_permissions:
+        condition: service_completed_successfully
+{{- end }}

@@ -1,3 +1,6 @@
 /infrastructure/docker-compose.yaml
 /rm.yaml
 /infrastructure/liquibase/liquibase.properties
+/aedile.secrets.yaml
+/.aedile/openbao
+/infrastructure/secrets/

@@ -1,3 +1,4 @@
+// Package config helps translate the yaml file to docker
 package config
 
 type Config struct {
@@ -9,6 +10,8 @@ type Config struct {
 	Storage   StorageConfig   `yaml:"storage"`
 	Liquibase LiquibaseConfig `yaml:"liquibase"`
 	Etl       EtlConfig       `yaml:"etl"`
+	OpenBao   OpenBaoConfig   `yaml:"openbao"`
+	Secrets   SecretsConfig   `yaml:"secrets"`
 }
 
 type ProjectConfig struct {
@@ -68,4 +71,29 @@ type LiquibaseConfig struct {
 type EtlConfig struct {
 	Image string `yaml:"image"`
 	Tag   string `yaml:"tag"`
+}
+
+type OpenBaoConfig struct {
+	Enabled   bool   `yaml:"enabled"`
+	Image     string `yaml:"image"`
+	Container string `yaml:"container"`
+	Host      string `yaml:"host"`
+	Port      int    `yaml:"port"`
+	Data      string `yaml:"data"`
+	Mount     string `yaml:"mount"`
+
+	// Optional API address, e.g. https://openbao.example.com:8200
+	// If empty, Host and Port are used.
+	Address string `yaml:"address"`
+	TLS     bool   `yaml:"tls"`
+
+	AppRole   string   `yaml:"approle"`
+	Policy    string   `yaml:"policy"`
+	ReadPaths []string `yaml:"read_paths"`
+}
+
+type SecretsConfig struct {
+	Provider string                       `yaml:"provider"`
+	VaultURL string                       `yaml:"vault_url"`
+	Values   map[string]map[string]string `yaml:"values"`
 }
