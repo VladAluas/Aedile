@@ -8,6 +8,10 @@ import (
 
 func (c *client) Compose(ctx context.Context, args ...string) error {
 
+	return c.ComposeWithEnv(ctx, nil, args...)
+}
+
+func (c *client) ComposeWithEnv(ctx context.Context, env []string, args ...string) error {
 	cmdArgs := []string{
 		"compose",
 		"-f",
@@ -20,6 +24,7 @@ func (c *client) Compose(ctx context.Context, args ...string) error {
 
 	cmd := exec.CommandContext(ctx, "docker", cmdArgs...)
 
+	cmd.Env = append(os.Environ(), env...)
 	cmd.Stdout = os.Stdout
 	cmd.Stderr = os.Stderr
 

@@ -9,6 +9,7 @@ import (
 
 type Client interface {
 	Compose(ctx context.Context, args ...string) error
+	ComposeWithEnv(ctx context.Context, env []string, args ...string) error
 	Exec(ctx context.Context, container string, args ...string) error
 }
 
