@@ -6,7 +6,7 @@ import (
 	bao "github.com/openbao/openbao/api/v2"
 )
 
-// Client Unseal
+// Unseal Client 
 func (c *Client) Unseal(ctx context.Context, key string) (*bao.SealStatusResponse, error) {
 	return c.client.Sys().UnsealWithContext(ctx, key)
 }

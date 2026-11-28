@@ -6,7 +6,6 @@ import (
 	"strings"
 )
 
-// Client Seed
 func (c *Client) Seed(ctx context.Context, secrets map[string]map[string]string) error {
 	kv := c.client.KVv2(c.mount)
 
