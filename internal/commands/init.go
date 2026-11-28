@@ -22,6 +22,7 @@ func NewInitCommand() *cobra.Command {
 			if err != nil {
 				return err
 			}
+			return p.Init(cmd.Context(), skipCompose)
 			return p.Init(context.Background())
 		},
 	}
