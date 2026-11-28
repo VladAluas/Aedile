@@ -11,7 +11,6 @@ import (
 	bao "github.com/openbao/openbao/api/v2"
 )
 
-// Client Configure
 func (c *Client) Configure(ctx context.Context, opts ConfigureOptions) error {
 	if opts.RoleName == "" {
 		opts.RoleName = "sisyphus"
@@ -86,7 +85,7 @@ func (c *Client) Configure(ctx context.Context, opts ConfigureOptions) error {
 		if !safesecretPath.MatchString(path) ||
 			path == "" ||
 			strings.Contains(path, "..") {
-			return fmt.Errorf("invalid OpenBao read path: %q", err)
+			return fmt.Errorf("invalid OpenBao read path: %q", path)
 		}
 		fmt.Fprintf(
 			&rules,
