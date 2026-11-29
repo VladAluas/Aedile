@@ -33,7 +33,7 @@ liquibase:
 
 etl:
   image: docker.io/vladaluas/sisyphus
-  tag: 0.10.0
+  tag: 0.20.0
 
 openbao:
   enabled: true
